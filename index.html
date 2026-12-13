@@ -4,11 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>БЕГАЧ — Подслушано в Ачинске</title>
-
-<!-- VK Bridge: локальный файл + CDN-копия + запасной источник -->
+<!-- Библиотека VK Bridge подключена локально (файл index.umd.js рядом с index.html) -->
 <script src="index.umd.js"></script>
-<script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
-
 <style>
 :root{
 --night:#0b1020;--deep:#141c30;--surf:rgba(255,255,255,.07);--surf2:rgba(255,255,255,.11);
@@ -138,7 +135,7 @@ background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.13);transiti
 max-height:46vh;overflow-y:auto;padding:4px;flex:0 1 auto;touch-action:pan-y}
 .tile{background:rgba(255,255,255,.08);border:2px solid var(--line);border-radius:14px;padding:11px 9px;display:flex;flex-direction:column;gap:6px;align-items:center}
 .tile .ico{font-size:31px;line-height:1}.tile .name{font-weight:700;font-size:13px;color:#fff}
-.tile .desc{font-size:10.5px;color:var(--dim);line-height:1.35;text-align:center}.tile .btn{width:100%}
+.tile .desc{font-size:10.5px;color:var(--dim);line-height:1.35}.tile .btn{width:100%}
 .quest-row{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.09)}
 .quest-row:last-child{border-bottom:none}
 .q-ico{font-size:19px;width:25px;text-align:center;flex:0 0 auto}
@@ -172,14 +169,6 @@ align-items:center;justify-content:center;gap:14px;text-align:center;padding:24p
 @keyframes rotHint{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
 .rotate-screen h2{font-size:clamp(17px,5vw,26px);color:var(--gold)}
 .rotate-screen p{font-size:clamp(12px,3.4vw,16px);color:#ccc;max-width:420px;line-height:1.5}
-#bootError{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;max-width:min(94vw,760px);
-background:linear-gradient(135deg,#7a1226,#3a0a14);border:1px solid rgba(255,120,140,.5);color:#ffe6ea;
-font:600 12px/1.55 'Segoe UI',Arial,sans-serif;padding:10px 14px;border-radius:10px;display:none;
-white-space:pre-wrap;word-break:break-word;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-#bootError.show{display:block}
-#bootError b{color:#FFD700}
-#bootError button{margin-top:7px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);
-border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cursor:pointer}
 @media(max-height:470px){
 .overlay{padding:7px 12px;gap:5px}.overlay h1{font-size:clamp(15px,4.4vh,24px)}
 .overlay h2{font-size:clamp(11px,3vh,17px)}.overlay p{font-size:clamp(10px,2.4vh,13px)}
@@ -189,26 +178,6 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 .score-big{font-size:clamp(20px,7.5vh,38px)}.grid{max-height:40vh}
 .lb-row{padding:5px 8px;font-size:12.5px}.bd-me{padding:7px 12px}.bd-me .val{font-size:18px}
 .bd-empty{padding:18px 10px}.bd-empty .ico{font-size:26px;margin-bottom:5px}
-}
-/* ===== Компактная раскладка для узких экранов (портрет смартфона) ===== */
-@media(max-width:440px){
-.overlay{padding:11px 12px;gap:6px}
-.purse{gap:6px;font-size:12px}.purse span{padding:4px 10px}
-.wardrobe{gap:8px}
-.hero-preview{flex:0 0 104px;padding:6px;gap:3px}
-.hp-name{font-size:11px}.hp-desc{display:none}
-.tags{gap:3px}
-.skin-list{max-height:42vh;gap:5px}
-.skin-row{gap:6px;padding:5px 7px}
-.skin-row canvas{width:28px;height:42px}
-.sr-name{font-size:11.5px}.sr-price{font-size:11px}
-.btn.xs{padding:4px 8px;font-size:10px}
-.grid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px;max-height:48vh}
-.tile{padding:9px 7px;gap:5px}.tile .ico{font-size:26px}.tile .name{font-size:12px}.tile .desc{font-size:10px}
-.help-box{max-height:56vh;padding:10px 13px}
-.collection,.card.tight{max-width:100%}
-.bd-me{padding:8px 12px}.bd-me .val{font-size:18px}
-.btn-row{gap:7px}
 }
 </style>
 </head>
@@ -230,7 +199,7 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <button class="btn shop" id="shopBtn">🛍 Гардероб</button><button class="btn quest" id="questsBtn">🎯 Задания</button>
 <button class="btn board" id="boardBtn">🌍 Общий топ</button><button class="btn help" id="helpBtn">❓ Как играть</button>
 </div>
-<div class="foot-note"><span>0+</span><button class="link" id="privacyBtn">Политика и данные</button><span>@achpod</span></div>
+<div class="foot-note"><span>6+</span><button class="link" id="privacyBtn">Политика и данные</button><span>@achpod</span></div>
 </div>
 <div class="overlay hidden" id="helpScreen">
 <h1>❓ Как играть</h1>
@@ -243,7 +212,7 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <li><b>P / Esc</b> или ⏸ — пауза; 🔊 — звук; ⛶ — во весь экран;</li>
 <li>📱 На телефоне игра попросит повернуть экран горизонтально.</li></ul>
 <h3>🌍 Общий топ</h3>
-<p>Рейтинг единый для всех игроков VK</p>
+<p>Рейтинг единый для всех игроков VK Mini Apps.</p>
 <h3>👗 Гардероб</h3>
 <p>Скины бывают <b>пяти редкостей</b> — чем выше редкость, тем красивее образ и его эффекты. Среди мифических — <b>Супер Ачинец</b> в маске, скрывающей лицо, и <b>Кибер Ачинец</b> — робот со стальными пластинами и светящимся ядром. Одежда и эффекты — только косметика: прыжок, скорость и хитбокс у всех одинаковые.</p>
 <h3>📈 Фазы сложности</h3>
@@ -262,10 +231,6 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <ul><li>Монеты подряд: 5 → ×2, 12 → ×3, 22 → ×4, 35 → ×5;</li>
 <li>10 секунд без монет — комбо сгорает, удар без щита сбивает сразу;</li>
 <li>Перелетел препятствие близко — <b>+50 × множитель</b>.</li></ul>
-<h3>🎁 Награды за рекламу</h3>
-<ul><li>Во вкладке «Бонусы» гардероба можно <b>бесплатно</b> получить монеты и бустер — просто посмотри короткий ролик;</li>
-<li>«Второй шанс» и «Удвоить монеты» после забега тоже работают за рекламу;</li>
-<li>Платных покупок за голоса в игре нет.</li></ul>
 <h3>⚠️ Препятствия</h3>
 <ul><li>🐕 собаки, 🚧 конусы, 🛴 самокаты, 🗑 баки — перепрыгивай;</li>
 <li>🕳 ямы опасны только на земле;</li><li>🐦 вороны с 1:40 — справа мигает жёлтый индикатор.</li></ul>
@@ -280,7 +245,7 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <h1>🛍 Гардероб</h1>
 <div class="purse"><span class="c" id="shopWallet">💰 0</span></div>
 <div class="collection"><div class="col-top"><span>Прогресс коллекции</span><b id="colPct">10%</b></div><div class="bar"><i id="colBar" style="width:10%"></i></div></div>
-<div class="tabs"><button class="tab on" id="tabSkins">Скины</button><button class="tab" id="tabGoods">🎁 Бонусы</button></div>
+<div class="tabs"><button class="tab on" id="tabSkins">Скины</button><button class="tab" id="tabGoods">Бонусы</button></div>
 <div class="wardrobe" id="wardrobeWrap">
 <div class="hero-preview"><canvas id="skinPreview" width="400" height="520"></canvas>
 <div class="hp-name" id="hpName">Классика</div><div class="rar common" id="hpRar">Обычный</div>
@@ -288,7 +253,6 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <div class="skin-list" id="skinList"></div>
 </div>
 <div class="grid" id="goodsGrid" style="display:none"></div>
-<p class="bd-note" id="goodsNote" style="display:none;max-width:680px;text-align:center">Все награды выдаются бесплатно — просто посмотри короткий ролик 🎬</p>
 <button class="btn" id="shopBackBtn">Назад</button>
 </div>
 <div class="overlay hidden" id="boardScreen">
@@ -314,8 +278,8 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <h3>Что хранится</h3><p>Рекорд, монеты, скины, ежедневная награда, задания, одноразовые достижения и настройка звука. Данные привязаны к идентификатору ВКонтакте, сохраняются в VK Storage и локально как резервная копия.</p>
 <h3>Общий рейтинг</h3><p>В общий топ попадают все игроки приложения. В таблице видны имя игрока и его рекорд — других данных мы не публикуем.</p>
 <h3>Что не собирается</h3><p>Игра не запрашивает доступ к друзьям, сообщениям, фотографиям, геолокации и контактам. Публикация результата в ленту — только по кнопке «Поделиться».</p>
-<h3>Реклама</h3><p>Реклама показывается сервисом ВКонтакте: rewarded — по добровольному нажатию (награда в игре), межстраничная — между забегами, баннер — в меню. Платных покупок за голоса в игре нет — все бонусы выдаются бесплатно за просмотр ролика.</p>
-<h3>Возраст и поддержка</h3><p>0+. Вопросы — сообщество «Подслушано в Ачинске» (@achpod).</p>
+<h3>Реклама и покупки</h3><p>Реклама показывается сервисом ВКонтакте: rewarded — по добровольному нажатию, межстраничная — между забегами, баннер — в меню. Покупки проводятся через платежи ВКонтакте.</p>
+<h3>Возраст и поддержка</h3><p>6+. Вопросы — сообщество «Подслушано в Ачинске» (@achpod).</p>
 </div><button class="btn" id="privacyBackBtn">Назад</button>
 </div>
 <div class="toast" id="toast"></div>
@@ -324,41 +288,13 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 </div>
 <div class="rotate-screen hidden" id="rotateScreen"><div class="rotate-icon">📱</div><h2>Поверни телефон горизонтально</h2>
 <p>В альбомной ориентации видно всю трассу, HUD и кнопки — бегать гораздо удобнее.</p>
-<button class="btn" id="rotateOkBtn">Повернуть и на весь экран</button><button class="btn ghost" id="rotateSkipBtn">Играть в портрете</button></div>
-<div id="bootError"></div>
+<button class="btn" id="rotateOkBtn">Повернуть и на весь экран</button><button class="btn ghost" id="rotateSkipBtn">Играть в портрете</button>
+</div>
 <script>
 (function(){
 'use strict';
-/* ================= ДИАГНОСТИКА ЗАПУСКА (только авто-ошибки, кнопки нет) ================= */
-var bootErrors=[];
-function showFatal(title,detail){
-try{
-bootErrors.push(String(title)+(detail?(': '+detail):''));
-var el=document.getElementById('bootError');if(!el)return;
-el.innerHTML='<b>⚠ '+String(title).replace(/[<>&]/g,'')+'</b>\n'+String(detail||'').replace(/[<>&]/g,'')+
-'\n<br><button id="bootErrCopy">Скопировать</button> <button id="bootErrHide">Скрыть</button>';
-el.classList.add('show');
-var cp=document.getElementById('bootErrCopy'),hd=document.getElementById('bootErrHide');
-if(cp)cp.onclick=function(){try{var ta=document.createElement('textarea');ta.value=bootErrors.join('\n');
-ta.style.position='fixed';ta.style.top='-999px';document.body.appendChild(ta);ta.select();
-document.execCommand('copy');document.body.removeChild(ta);cp.textContent='Скопировано';}catch(e){}};
-if(hd)hd.onclick=function(){el.classList.remove('show');};
-}catch(e){}
-}
-window.addEventListener('error',function(e){
-try{showToast('Ошибка: '+(e.message||'неизвестная'),'err');}catch(x){}
-showFatal(e&&e.message?e.message:'Ошибка скрипта',(e&&e.filename?e.filename:'')+':'+(e&&e.lineno||''));
-});
-window.addEventListener('unhandledrejection',function(e){
-showFatal('Необработанный promise',e&&e.reason?(e.reason.message||String(e.reason)):'');
-});
-
 /* ================= БАЗА ================= */
-var CANVAS=document.getElementById('gameCanvas');
-if(!CANVAS){showFatal('Canvas не найден');return;}
-var CTX=CANVAS.getContext('2d');
-if(!CTX){showFatal('2D-контекст недоступен');return;}
-var WRAP=document.getElementById('gameWrapper');
+var CANVAS=document.getElementById('gameCanvas'),CTX=CANVAS.getContext('2d'),WRAP=document.getElementById('gameWrapper');
 var C=CTX,BASE_Y=0,TAU=Math.PI*2,VW=960,VH=540,GROUND_Y=VH-80,CAR_LANE_Y=VH-6;BASE_Y=GROUND_Y;
 var GRAVITY=.7,JUMP_VELOCITY=-13,DOUBLE_JUMP_VELOCITY=-11.5,BASE_SPEED=6,MAX_SPEED=14.2,JUMP_AIR_FRAMES=37;
 var PLAYER_X=180,PLAYER_W=50,PLAYER_H=75,SPR_SCALE=2,DEATH_DURATION=1600,MAX_PARTICLES=240,COSMO_RESERVE=56,FIRST_SPAWN_DELAY=2600;
@@ -368,8 +304,7 @@ var PUP_FIRST=22000,PUP_MIN=15000,PUP_MAX=26000,PUP_MAX_ON_FIELD=2,SLOW_FACTOR=.
 var HEART_MIN_PHASE=4,HEART_COOLDOWN=50000,COMBO_TIMEOUT=10000,NEAR_MISS_MARGIN=32,NEAR_MISS_POTHOLE=46,NEAR_MISS_BONUS=50;
 var COIN_SCORE=25,DIAMOND_SCORE=250,WALLET_FLUSH_MS=1200,CROW_START_TIME=100000,CROW_WARN_MS=1400;
 var CROW_BASE_INTERVAL=24000,CROW_MIN_INTERVAL=10500,CROW_MAX_HOLD=8000;
-var CLOUD_DEBOUNCE=4000,CLOUD_RETRY=45000,START_WAIT=2200;
-var BRIDGE_SOURCES=['index.umd.js','https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js','https://cdn.jsdelivr.net/npm/@vkontakte/vk-bridge/dist/browser.min.js'];
+var CLOUD_DEBOUNCE=4000,CLOUD_RETRY=45000,START_WAIT=3500;
 var GAME_API='';
 var PHASES=[
 {t:0,name:'РАССВЕТ',color:'#FFB3C8',hint:'разминка',speed:6,spawn:1520,comboPat:0,tr:255,tg:140,tb:175,ta:.14,night:.12},
@@ -418,11 +353,10 @@ jacket:'#2456D8',jacketDark:'#122E7A',pants:'#173A8A',shoes:'#C0392B',hat:'#1B3F
 {id:'cyber',name:'Кибер Ачинец',rarity:'mythic',price:12000,reqRuns:40,hatStyle:'robot',mech:{robot:1,core:1,trail:1},
 desc:'Робот: стальные пластины, визор, антенна и светящееся ядро.',
 jacket:'#7C8AA0',jacketDark:'#39445A',pants:'#5A6878',shoes:'#2A3444',hat:'#93A2B6',hatTrim:'#7FF3FF',accent:'#7FF3FF',cape:'#7FF3FF'}];
-/* БОНУСЫ выдаются БЕСПЛАТНО за просмотр рекламы (покупок за голоса больше нет) */
-var GOODS=[
-{id:'ad_coins_small',icon:'🪙',name:'500 монет',desc:'Посмотри ролик — получи монеты',coins:500},
-{id:'ad_coins_big',icon:'💰',name:'1 500 монет',desc:'Посмотри ролик — получи монеты',coins:1500},
-{id:'ad_boost',icon:'⚡',name:'Бустер забега',desc:'Щит и магнит на старте следующего забега',boost:true}];
+var GOODS=[{id:'coins_1000',icon:'🪙',name:'1 000 монет',desc:'Пополнение кошелька',coins:1000},
+{id:'coins_3000',icon:'💰',name:'3 000 монет',desc:'Большой набор монет',coins:3000},
+{id:'no_ads',icon:'🚫',name:'Без рекламы',desc:'Убирает баннер и показы между забегами',noAds:true},
+{id:'super_skin',icon:'🦸',name:'Супер Ачинец',desc:'Мифический скин сразу',skin:'super'}];
 var DAILY_REWARDS=[30,40,50,70,90,120,180];
 var QUEST_POOL=[{id:'coins',ico:'🪙',text:'Собрать {n} монет за день',targets:[150,300,500],reward:45},
 {id:'runs',ico:'🏁',text:'Закончить {n} забега',targets:[3,4,6],reward:40},
@@ -459,10 +393,7 @@ function skinById(id){for(var i=0;i<SKINS.length;i++)if(SKINS[i].id===id)return 
 var toastTimer=null;
 function showToast(t,k){var e=$('toast');if(!e)return;e.textContent=t;e.className='toast show'+(k?' '+k:'');
 if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){e.className='toast'+(k?' '+k:'');},2600);}
-/* ================= БЕЗОПАСНЫЙ ДОСТУП К localStorage ================= */
-var LS_OK=(function(){try{var k='__bg_t';window.localStorage.setItem(k,'1');window.localStorage.removeItem(k);return true;}catch(e){return false;}})();
-function lsGet(k){if(!LS_OK)return null;try{return window.localStorage.getItem(k);}catch(e){return null;}}
-function lsSet(k,v){if(!LS_OK)return;try{window.localStorage.setItem(k,v);}catch(e){}}
+window.addEventListener('error',function(e){try{showToast('Ошибка: '+(e.message||'неизвестная'),'err');}catch(x){}});
 /* ================= СОХРАНЕНИЕ ================= */
 var SAVE_KEY='begach_save_v13',LS_MUTE='begach_muted',LS_BOARD='begach_board_v13';
 var save={v:13,wallet:0,high:0,owned:['classic'],skin:'classic',noAds:false,
@@ -485,26 +416,25 @@ save.stats.skins=save.owned.length;save.noAds=!!save.noAds;
 }
 function readLocal(){
 try{
-var raw=lsGet(SAVE_KEY)||lsGet('begach_save_v12')||lsGet('begach_save_v11');
+var raw=localStorage.getItem(SAVE_KEY)||localStorage.getItem('begach_save_v12')||localStorage.getItem('begach_save_v11');
 if(!raw){
-var w=parseInt(lsGet('achinsk_runner_v2_wallet')||'0',10);
-var h=parseInt(lsGet('achinsk_runner_v2_highscore')||'0',10);
+var w=parseInt(localStorage.getItem('achinsk_runner_v2_wallet')||'0',10);
+var h=parseInt(localStorage.getItem('achinsk_runner_v2_highscore')||'0',10);
 if(!isNaN(w))save.wallet=Math.max(0,w);
 if(!isNaN(h))save.high=Math.max(0,h);
-var sk=null;try{sk=JSON.parse(lsGet('achinsk_runner_v2_skins')||'null');}catch(e2){}
+var sk=JSON.parse(localStorage.getItem('achinsk_runner_v2_skins')||'null');
 if(Array.isArray(sk)&&sk.length)save.owned=sk;
-var sel=lsGet('achinsk_runner_v2_skin');if(sel)save.skin=sel;
+var sel=localStorage.getItem('achinsk_runner_v2_skin');if(sel)save.skin=sel;
 }else{var d=JSON.parse(raw);if(d&&typeof d==='object')for(var k in save)if(d[k]!==undefined)save[k]=d[k];}
 }catch(e){}
 sanitize();
 }
-function writeLocal(){save.stats.skins=save.owned.length;lsSet(SAVE_KEY,JSON.stringify(save));}
+function writeLocal(){save.stats.skins=save.owned.length;try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 var cloudTimer=null,cloudPending=false,cloudBusy=false,cloudFails=0;
 function markCloud(){cloudPending=true;if(cloudTimer)return;cloudTimer=setTimeout(function(){cloudTimer=null;flushCloud();},CLOUD_DEBOUNCE);}
 function flushCloud(){
 if(cloudTimer){clearTimeout(cloudTimer);cloudTimer=null;}
-if(!cloudPending||!vkAvailable())return;
-if(cloudBusy){cloudTimer=setTimeout(function(){cloudTimer=null;flushCloud();},1500);return;}
+if(!cloudPending||!vkAvailable()||cloudBusy)return;
 cloudBusy=true;cloudPending=false;
 var payload=JSON.stringify(save);
 if(payload.length>2200){var s=JSON.parse(payload);s.orders=s.orders.slice(-6);payload=JSON.stringify(s);}
@@ -515,41 +445,26 @@ else{cloudPending=true;cloudFails++;cloudTimer=setTimeout(function(){cloudTimer=
 });
 }
 function persist(){writeLocal();markCloud();}
-/* ФИКС сохранения рейтинга: принудительно взводим cloudPending */
-function persistNow(){writeLocal();cloudPending=true;flushCloud();}
-function loadBoard(){try{var a=JSON.parse(lsGet(LS_BOARD)||'null');return Array.isArray(a)?a:[];}catch(e){return[];}}
+function persistNow(){writeLocal();flushCloud();}
+function loadBoard(){try{var a=JSON.parse(localStorage.getItem(LS_BOARD)||'null');return Array.isArray(a)?a:[];}catch(e){return[];}}
 function upsertBoard(en){
 var b=loadBoard(),f=-1,i;
 for(i=0;i<b.length;i++)if(b[i].id===en.id){f=i;break;}
 if(f>=0)b[f]=en;else b.push(en);
 b.sort(function(x,y){return y.s-x.s;});b=b.slice(0,10);
-lsSet(LS_BOARD,JSON.stringify(b));
+try{localStorage.setItem(LS_BOARD,JSON.stringify(b));}catch(e){}
 return b;
 }
-/* ================= VK BRIDGE ================= */
-var VKC={userId:0,name:'',platform:'',merged:false,inited:false,bridgeTries:0};
-function inVkEnv(){
-try{
-var qs=(location.search||'')+(location.hash||'');
-if(/vk_app_id=/.test(qs))return true;
-if(/(^|\.)vk\.com$/.test(location.hostname))return true;
-if(window.parent&&window.parent!==window)return true;
-}catch(e){}
-return false;
-}
-function vkAvailable(){try{return !!(window.vkBridge&&typeof window.vkBridge.send==='function');}catch(e){return false;}}
-function vkBridgeVersion(){try{return (window.vkBridge&&window.vkBridge.version)?window.vkBridge.version:'?';}catch(e){return '?';}}
+/* ================= VK ================= */
+var VKC={userId:0,name:'',platform:'',merged:false};
+function vkAvailable(){return !!(window.vkBridge&&window.vkBridge.send);}
 function vkSend(m,p){
 if(!vkAvailable())return Promise.resolve(null);
-try{
-var r=window.vkBridge.send(m,p||{});
-if(r&&typeof r.then==='function')return r.then(function(v){return v;},function(){return null;});
-return Promise.resolve(r||null);
-}catch(e){return Promise.resolve(null);}
+try{return Promise.resolve(window.vkBridge.send(m,p||{})).catch(function(){return null;});}catch(e){return Promise.resolve(null);}
 }
-function vkSubscribe(fn){try{if(window.vkBridge&&window.vkBridge.subscribe)window.vkBridge.subscribe(fn);}catch(e){}}
 function vkTrack(n,p){if(vkAvailable())vkSend('VKWebAppTrackEvent',{event_name:n,custom_user_id:VKC.userId?String(VKC.userId):undefined,event_params:p||{}});}
-function refreshHello(){var e=$('vkHello');if(!e)return;if(VKC.name){e.textContent='Привет, '+VKC.name+'!';e.style.display='block';}else e.style.display='none';}
+function purchasesAllowed(){return vkAvailable()&&VKC.platform!=='ios';}
+function refreshHello(){var e=$('vkHello');if(VKC.name){e.textContent='Привет, '+VKC.name+'!';e.style.display='block';}else e.style.display='none';}
 function mergeCloud(g){
 var cw=parseInt(g.wallet,10),ch=parseInt(g.high,10);
 if(!isNaN(cw)&&cw>save.wallet)save.wallet=cw;
@@ -563,39 +478,19 @@ if(Array.isArray(g.ach))for(var a=0;a<g.ach.length;a++)if(save.ach.indexOf(g.ach
 if(g.stats)for(var k in save.stats)if(typeof g.stats[k]==='number'&&g.stats[k]>save.stats[k])save.stats[k]=g.stats[k];
 sanitize();
 }
-function loadBridgeFrom(srcList,idx){
-if(idx>=srcList.length)return;
-if(vkAvailable()){vkInit();return;}
-var s=document.createElement('script');
-s.src=srcList[idx];s.async=false;
-s.onload=function(){if(vkAvailable())vkInit();else loadBridgeFrom(srcList,idx+1);};
-s.onerror=function(){loadBridgeFrom(srcList,idx+1);};
-document.head.appendChild(s);
-}
-function bridgeWatchdog(){
-if(VKC.inited||vkAvailable())return;
-VKC.bridgeTries++;if(VKC.bridgeTries>24)return;
-setTimeout(function(){if(vkAvailable())vkInit();else bridgeWatchdog();},500);
-}
 function vkInit(){
-if(VKC.inited)return;
-if(!vkAvailable()){VKC.merged=true;refreshStart();bridgeWatchdog();return;}
-VKC.inited=true;VKC.merged=true;
+if(!vkAvailable()){VKC.merged=true;refreshStart();return;}
 vkSend('VKWebAppInit');
-vkSubscribe(function(e){
-var t=e&&e.detail?e.detail.type:(e&&e.type);
-if(t==='VKWebAppViewHeight'||t==='VKWebAppLocationChange'||t==='VKWebAppUpdateConfig')setTimeout(onViewportChange,60);
-});
 vkSend('VKWebAppGetClientInfo').then(function(i){if(i&&i.platform)VKC.platform=String(i.platform).toLowerCase();});
-vkSend('VKWebAppGetUserInfo').then(function(u){if(u&&u.id){VKC.userId=u.id;VKC.name=u.first_name||'';refreshHello();refreshStart();}});
-var done=false,finish=function(){if(done)return;done=true;VKC.merged=true;applySkin();refreshStart();try{Ads.syncBanner();}catch(e){}};
+vkSend('VKWebAppGetUserInfo').then(function(u){if(u&&u.id){VKC.userId=u.id;VKC.name=u.first_name||'';refreshHello();}});
+var done=false,finish=function(){if(done)return;done=true;VKC.merged=true;applySkin();refreshStart();Ads.syncBanner();};
 setTimeout(finish,START_WAIT);
 vkSend('VKWebAppStorageGet',{keys:[SAVE_KEY]}).then(function(res){
 if(res&&res.keys)for(var i=0;i<res.keys.length;i++){
 var kv=res.keys[i];
 if(kv&&kv.key===SAVE_KEY&&kv.value){try{var cl=JSON.parse(kv.value);if(cl&&typeof cl==='object')mergeCloud(cl);}catch(e){}}
 }
-writeLocal();cloudPending=true;flushCloud();finish();vkTrack('session_start',{platform:VKC.platform});
+writeLocal();markCloud();finish();vkTrack('session_start',{platform:VKC.platform});
 if(save.high>0)globalSubmit(save.high);
 });
 }
@@ -652,16 +547,15 @@ vkSend('VKWebAppShowLeaderBoardBox',{user_result:Math.min(10000000,Math.floor(sa
 /* ================= ЗВУК ================= */
 var SFX=(function(){
 var ctx=null,master=null,muted=false;
-try{muted=lsGet(LS_MUTE)==='1';}catch(e){}
+try{muted=localStorage.getItem(LS_MUTE)==='1';}catch(e){}
 function ensure(){
 if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
 try{ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:.5;master.connect(ctx.destination);}catch(e){return null;}}
-if(ctx.state==='suspended'){try{ctx.resume().catch(function(){});}catch(e){}}
+if(ctx.state==='suspended')ctx.resume().catch(function(){});
 return ctx;
 }
 function tone(o){
 if(muted)return;var c=ensure();if(!c)return;
-try{
 var t0=c.currentTime+(o.delay||0),t=o.t||.12,v=(o.v==null?.2:o.v);
 var osc=c.createOscillator(),g=c.createGain();
 osc.type=o.type||'sine';osc.frequency.setValueAtTime(o.f||440,t0);
@@ -669,11 +563,9 @@ if(o.f2)osc.frequency.exponentialRampToValueAtTime(Math.max(30,o.f2),t0+t);
 g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.012);
 g.gain.exponentialRampToValueAtTime(.0001,t0+t);
 osc.connect(g);g.connect(master);osc.start(t0);osc.stop(t0+t+.03);
-}catch(e){}
 }
 function noise(o){
 if(muted)return;var c=ensure();if(!c)return;
-try{
 var t=o.t||.2,t0=c.currentTime+(o.delay||0),len=Math.max(1,Math.floor(c.sampleRate*t));
 var buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0),i;
 for(i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
@@ -681,12 +573,11 @@ var src=c.createBufferSource();src.buffer=buf;
 var f=c.createBiquadFilter();f.type=o.type||'lowpass';f.frequency.value=o.freq||800;
 var g=c.createGain();g.gain.value=(o.v==null?.3:o.v);
 src.connect(f);f.connect(g);g.connect(master);src.start(t0);
-}catch(e){}
 }
 function seq(l,t,v,s){l.forEach(function(f,i){tone({f:f,t:.13,type:t||'triangle',v:v||.17,delay:i*(s||.06)});});}
 return{
 unlock:ensure,isMuted:function(){return muted;},
-setMuted:function(m){muted=m;lsSet(LS_MUTE,m?'1':'0');if(master)master.gain.value=m?0:.5;},
+setMuted:function(m){muted=m;try{localStorage.setItem(LS_MUTE,m?'1':'0');}catch(e){}if(master)master.gain.value=m?0:.5;},
 ui:function(){tone({f:660,t:.06,v:.16});},deny:function(){tone({f:200,f2:120,t:.16,type:'sawtooth',v:.16});},
 pause:function(){tone({f:520,f2:330,t:.1,v:.16});},resume:function(){tone({f:330,f2:520,t:.1,v:.16});},
 start:function(){seq([523,659,784],'triangle',.2,.08);},
@@ -718,10 +609,8 @@ gameOver:function(){seq([392,330,262,196],'triangle',.2,.16);},
 record:function(){seq([523,659,784,1047,1319],'square',.14,.09);}
 };
 })();
-['pointerdown','keydown','touchstart'].forEach(function(ev){
-try{window.addEventListener(ev,function(){SFX.unlock();},{once:true,capture:true,passive:true});}catch(e){}
-});
-/* ================= РЕКЛАМА (единственный способ монетизации) ================= */
+['pointerdown','keydown'].forEach(function(ev){window.addEventListener(ev,function(){SFX.unlock();},{once:true,capture:true});});
+/* ================= РЕКЛАМА / ПОКУПКИ ================= */
 var Ads={busy:false,bannerOn:false,sessionInter:0,lastInter:0,lastReward:0,runsSince:0,
 preload:function(f){if(vkAvailable())vkSend('VKWebAppCheckNativeAds',{ad_format:f});},
 rewarded:function(place){
@@ -735,33 +624,42 @@ return vkSend('VKWebAppShowNativeAds',{ad_format:'reward',use_waterfall:false});
 s.busy=false;s.lastReward=Date.now();Ads.syncBanner();
 var ok=!!(r&&r.result);vkTrack(ok?'ad_reward':'ad_fail',{placement:place});
 if(!ok)showToast('Реклама сейчас недоступна','info');return ok;
-},function(){s.busy=false;Ads.syncBanner();return false;});
+});
 },
 canInterstitial:function(){return vkAvailable()&&!save.noAds&&!this.busy&&this.sessionInter<3&&this.runsSince>=3&&(Date.now()-this.lastInter>90000)&&(Date.now()-this.lastReward>45000);},
 interstitial:function(){
 var s=this;if(!s.canInterstitial())return Promise.resolve(false);
 s.busy=true;s.runsSince=0;s.sessionInter++;s.lastInter=Date.now();Ads.syncBanner(true);
-return vkSend('VKWebAppShowNativeAds',{ad_format:'interstitial'}).then(function(r){s.busy=false;Ads.syncBanner();vkTrack('ad_shown',{ok:!!(r&&r.result)});return true;},function(){s.busy=false;Ads.syncBanner();return false;});
+return vkSend('VKWebAppShowNativeAds',{ad_format:'interstitial'}).then(function(r){s.busy=false;Ads.syncBanner();vkTrack('ad_shown',{ok:!!(r&&r.result)});return true;});
 },
 syncBanner:function(fh){
 if(!vkAvailable())return;
-try{
 var w=!fh&&!save.noAds&&!Ads.busy&&state.mode!=='playing'&&ui.screen!==null;
 if(w===this.bannerOn)return;this.bannerOn=w;
 if(w)vkSend('VKWebAppShowBannerAd',{banner_location:'bottom',layout_type:'resize',height_type:'compact'});
 else vkSend('VKWebAppHideBannerAd');
-}catch(e){}
 }
 };
-/* ================= НАГРАДЫ ЗА РЕКЛАМУ (вместо покупок за голоса) ================= */
-function claimAdReward(g){
-Ads.rewarded('goods_'+g.id).then(function(ok){
-if(!ok)return;
-if(g.coins){save.wallet+=g.coins;save.stats.coins+=g.coins;showToast('+'+fmt(g.coins)+' монет зачислено');}
-if(g.boost){state.pendingBoost=true;showToast('Щит и магнит активируются на старте');}
-SFX.reward();HAPTIC.notify('success');
-persistNow();refreshStart();renderShop();renderGoods();checkAchievements();
+var Pay={busy:false,buy:function(item){
+if(this.busy)return;
+if(!vkAvailable()){showToast('Покупки доступны внутри ВКонтакте','info');return;}
+if(!purchasesAllowed()){showToast('На iOS покупки в VK недоступны','info');return;}
+var s=this;s.busy=true;Ads.syncBanner(true);
+vkSend('VKWebAppShowOrderBox',{type:'item',item:item.id}).then(function(r){
+s.busy=false;Ads.syncBanner();
+if(r&&r.success){
+var oid=String(r.order_id||('local-'+Date.now()));
+if(save.orders.indexOf(oid)>=0){showToast('Этот заказ уже начислен','info');return;}
+save.orders.push(oid);if(save.orders.length>40)save.orders=save.orders.slice(-40);
+grantGood(item);vkTrack('purchase',{item:item.id});SFX.reward();HAPTIC.notify('success');
+}
 });
+}};
+function grantGood(it){
+if(it.coins){save.wallet+=it.coins;showToast('+'+fmt(it.coins)+' монет зачислено');}
+if(it.noAds){save.noAds=true;showToast('Реклама между забегами отключена');}
+if(it.skin){if(save.owned.indexOf(it.skin)<0)save.owned.push(it.skin);save.skin=it.skin;applySkin();showToast('Скин открыт и выбран');}
+persistNow();refreshStart();renderShop();renderGoods();checkAchievements();
 }
 /* ================= СОСТОЯНИЕ ================= */
 var state={mode:'start',score:0,bonusScore:0,coins:0,lives:3,speed:BASE_SPEED,distance:0,
@@ -784,26 +682,22 @@ function setScreen(n){
 ui.screen=n;
 for(var k in SCREEN_IDS){var e=$(SCREEN_IDS[k]);if(!e)continue;
 if(k===n)e.classList.remove('hidden');else e.classList.add('hidden');}
-var pb=$('pauseBtn');if(pb)pb.classList.toggle('visible',state.mode==='playing'||state.mode==='paused');
+$('pauseBtn').classList.toggle('visible',state.mode==='playing'||state.mode==='paused');
 Ads.syncBanner();
-fitWrapper();resizeCanvas();   /* пересчёт размера под текущий экран (портрет-меню получают больше места) */
 }
 function openSub(n){ui.back=(ui.screen==='over')?'over':'start';setScreen(n);}
 function closeSub(){setScreen(ui.back==='over'?'over':'start');}
 function collectionPct(){return Math.round(save.owned.length/SKINS.length*100);}
 function refreshStart(){
-var a=$('startHighScore');if(a)a.textContent='🏆 Рекорд: '+fmt(save.high);
+$('startHighScore').textContent='🏆 Рекорд: '+fmt(save.high);
 var w='💰 '+fmt(save.wallet);
-var b=$('startWallet');if(b)b.textContent=w;
-var c=$('shopWallet');if(c)c.textContent=w;
-var d=$('startCollection');if(d)d.textContent='👗 '+save.owned.length+'/'+SKINS.length;
+$('startWallet').textContent=w;$('shopWallet').textContent=w;
+$('startCollection').textContent='👗 '+save.owned.length+'/'+SKINS.length;
 var can=save.daily.last!==todayKey(),db=$('dailyBtn');
-if(db){db.textContent=can?'🎁 Ежедневная награда':'✓ Награда получена · стрик '+save.daily.streak;db.disabled=!can;}
+db.textContent=can?'🎁 Ежедневная награда':'✓ Награда получена · стрик '+save.daily.streak;db.disabled=!can;
 var bb=$('boostBtn');
-if(bb){
-if(vkAvailable()&&inVkEnv()){bb.style.display='';bb.textContent=state.pendingBoost?'⚡ Бустер готов':'⚡ Забег с бустером';bb.disabled=state.pendingBoost;}
+if(vkAvailable()){bb.style.display='';bb.textContent=state.pendingBoost?'⚡ Бустер готов':'⚡ Забег с бустером';bb.disabled=state.pendingBoost;}
 else bb.style.display='none';
-}
 refreshHello();
 }
 function clearEntities(){
@@ -885,7 +779,7 @@ q+='<div class="quest-row"><div class="q-ico">'+a.ico+'</div><div class="q-body"
 }
 $('questsBox').innerHTML=q;
 }
-if($('questsBox'))$('questsBox').addEventListener('click',function(e){
+$('questsBox').addEventListener('click',function(e){
 var b=e.target.closest?e.target.closest('button[data-claim]'):null;
 if(!b)return;e.preventDefault();e.stopPropagation();claimQuest(parseInt(b.getAttribute('data-claim'),10));
 });
@@ -1227,37 +1121,35 @@ showToast(RARITY[sk.rarity].name+' скин «'+sk.name+'» открыт!');chec
 }
 refreshStart();renderShop();renderGoods();renderPreview(0);
 }
-if($('skinList'))$('skinList').addEventListener('click',function(e){
+$('skinList').addEventListener('click',function(e){
 var b=e.target.closest?e.target.closest('button[data-skin]'):null;
 if(b){e.preventDefault();e.stopPropagation();handleSkinAction(b.getAttribute('data-skin'),b.getAttribute('data-do'));return;}
 var row=e.target.closest?e.target.closest('[data-preview]'):null;
 if(!row)return;e.preventDefault();e.stopPropagation();
 ui.previewSkin=row.getAttribute('data-preview');SFX.ui();renderShop();renderPreview(0);
 });
-if($('hpAction'))$('hpAction').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+$('hpAction').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
 var a=this.getAttribute('data-do');if(a)handleSkinAction(this.getAttribute('data-skin'),a);});
-/* Бонусы за рекламу (без покупок за голоса) */
 function renderGoods(){
-var grid=$('goodsGrid');if(!grid)return;grid.innerHTML='';
-var vk=vkAvailable()&&inVkEnv();
+var grid=$('goodsGrid');grid.innerHTML='';var allowed=purchasesAllowed();
 GOODS.forEach(function(g){
+if(g.noAds&&save.noAds)return;if(g.skin&&save.owned.indexOf(g.skin)>=0)return;
 var card=document.createElement('div');card.className='tile';
 card.innerHTML='<div class="ico">'+g.icon+'</div><div class="name">'+esc(g.name)+'</div><div class="desc">'+esc(g.desc)+'</div>';
-var btn=document.createElement('button');btn.className='btn sm gold';
-btn.textContent=vk?'🎬 Получить':'Только в ВК';
-btn.setAttribute('data-good',g.id);if(!vk)btn.disabled=true;
+var btn=document.createElement('button');btn.className='btn sm gold';btn.textContent='Купить в VK';
+btn.setAttribute('data-good',g.id);if(!allowed)btn.disabled=true;
 card.appendChild(btn);grid.appendChild(card);
 });
+if(!grid.children.length)grid.innerHTML='<div class="bd-note" style="grid-column:1/-1;text-align:center">Все бонусы уже активны 👑</div>';
 }
-if($('goodsGrid'))$('goodsGrid').addEventListener('click',function(e){
+$('goodsGrid').addEventListener('click',function(e){
 var b=e.target.closest?e.target.closest('button[data-good]'):null;if(!b)return;
 e.preventDefault();e.stopPropagation();var id=b.getAttribute('data-good');
-for(var i=0;i<GOODS.length;i++)if(GOODS[i].id===id){claimAdReward(GOODS[i]);return;}
+for(var i=0;i<GOODS.length;i++)if(GOODS[i].id===id){Pay.buy(GOODS[i]);return;}
 });
 function setShopTab(t){ui.shopTab=t;
 $('tabSkins').classList.toggle('on',t==='skins');$('tabGoods').classList.toggle('on',t==='goods');
-$('wardrobeWrap').style.display=t==='skins'?'':'none';$('goodsGrid').style.display=t==='goods'?'':'none';
-var gn=$('goodsNote');if(gn)gn.style.display=t==='goods'?'':'none';}
+$('wardrobeWrap').style.display=t==='skins'?'':'none';$('goodsGrid').style.display=t==='goods'?'':'none';}
 /* ================= ТОП ================= */
 function setBoardTab(t){
 ui.boardTab=t;
@@ -1329,42 +1221,27 @@ openSub('board');renderBoard();globalLoad(false);
 /* ================= РАЗМЕРЫ ================= */
 var scaleFactorX=1,scaleFactorY=1,dpr=1,viewScale=1;
 function fitWrapper(){
-try{
 var vv=window.visualViewport,h=(vv&&isFinite(vv.height)&&vv.height>50)?vv.height:window.innerHeight,w=window.innerWidth;
 if(!isFinite(w)||w<50)w=document.documentElement.clientWidth;
-if(!isFinite(h)||h<50)h=document.documentElement.clientHeight;
-/* В портрете на телефоне даём меню больше места, чтобы скины/бонусы/задания были видны */
-var gameplay=(state.mode==='playing'||state.mode==='dying');
-var portraitPhone=isCoarse()&&h>w;
-if(portraitPhone&&!gameplay){
-var mw=Math.min(w,560);
-var mh=Math.min(h-10,Math.round(mw*2));
-if(mh<mw)mh=mw;
-WRAP.style.width=mw+'px';WRAP.style.height=mh+'px';
-}else{
 var t=Math.min(w,h*16/9,960);
 if(isFinite(t)&&t>2){WRAP.style.width=t+'px';WRAP.style.height=(t*9/16)+'px';}
 }
-}catch(e){}
-}
 function resizeCanvas(){
-try{
 var r=WRAP.getBoundingClientRect();if(r.width<2||r.height<2)return;
 dpr=Math.min(window.devicePixelRatio||1,2);
 CANVAS.width=Math.round(r.width*dpr);CANVAS.height=Math.round(r.height*dpr);
 scaleFactorX=CANVAS.width/VW;scaleFactorY=CANVAS.height/VH;viewScale=r.width/VW;
 CANVAS.style.width=r.width+'px';CANVAS.style.height=r.height+'px';
 CTX.setTransform(scaleFactorX,0,0,scaleFactorY,0,0);
-}catch(e){}
 }
-function fsSupported(){try{return !!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);}catch(e){return false;}}
+function fsSupported(){return !!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);}
 var fsWarned=false;
 function toggleFullscreen(){
 if(!fsSupported()){if(!fsWarned){fsWarned=true;showToast('Полноэкранный режим недоступен','info');}return;}
 try{
 if(document.fullscreenElement||document.webkitFullscreenElement){
 if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
-}else{var de=document.documentElement,p=de.requestFullscreen?de.requestFullscreen():(de.webkitRequestFullscreen?de.webkitRequestFullscreen():null);
+}else{var de=document.documentElement,p=de.requestFullscreen?de.requestFullscreen():de.webkitRequestFullscreen();
 if(p&&p.catch)p.catch(function(){if(!fsWarned){fsWarned=true;showToast('Клиент VK не разрешил полный экран','info');}});}
 }catch(e){}
 }
@@ -1372,19 +1249,16 @@ function tryOrientationLock(){try{if(screen.orientation&&screen.orientation.lock
 var rotateDismissed=false;
 function isCoarse(){try{return !!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches);}catch(e){return false;}}
 function maybeShowRotate(){
-var e=$('rotateScreen');if(!e)return;
-var w=isCoarse()&&window.innerHeight>window.innerWidth&&!rotateDismissed;
+var e=$('rotateScreen'),w=isCoarse()&&window.innerHeight>window.innerWidth&&!rotateDismissed;
 if(w&&e.classList.contains('hidden')){e.classList.remove('hidden');if(state.mode==='playing')setPaused(true);}
 else if(!w&&!e.classList.contains('hidden'))e.classList.add('hidden');
 }
-function dismissRotate(){rotateDismissed=true;var e=$('rotateScreen');if(e)e.classList.add('hidden');}
+function dismissRotate(){rotateDismissed=true;$('rotateScreen').classList.add('hidden');}
 function onViewportChange(){fitWrapper();resizeCanvas();maybeShowRotate();}
 window.addEventListener('resize',onViewportChange);
 window.addEventListener('orientationchange',function(){setTimeout(onViewportChange,140);});
 document.addEventListener('fullscreenchange',function(){setTimeout(function(){fitWrapper();resizeCanvas();},80);});
-try{
 if(window.visualViewport){window.visualViewport.addEventListener('resize',onViewportChange);window.visualViewport.addEventListener('scroll',onViewportChange);}
-}catch(e){}
 /* ================= СЛОЖНОСТЬ / КОМБО ================= */
 var diffCache={phase:0};
 function computeDifficulty(t){
@@ -1556,16 +1430,15 @@ state.run={id:'r'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString
 if(state.pendingBoost){state.pupActive.shield=PUP_DURATION.shield;state.pupActive.magnet=PUP_DURATION.magnet;
 state.pendingBoost=false;pushFloater(VW/2,240,'СТАРТОВЫЙ БУСТЕР',72,'#6FD3FF',true,VW/2,.8);}
 spawnCoinArc(VW+200,GROUND_Y-110,7,60);
-var pb=$('pauseBtn');if(pb)pb.textContent='⏸';
-Ads.runsSince++;vkTrack('run_start',{skin:save.skin});
+$('pauseBtn').textContent='⏸';Ads.runsSince++;vkTrack('run_start',{skin:save.skin});
 }
 var hintTimer=null;
 function startGame(){
-if(!VKC.merged){showToast('Синхронизация профиля…','info');setTimeout(function(){VKC.merged=true;refreshStart();},600);return;}
+if(!VKC.merged){showToast('Синхронизация профиля…','info');return;}
 resetRun();fitWrapper();resizeCanvas();setScreen(null);maybeShowRotate();
-var h=$('hint');if(h){h.style.opacity='1';h.style.display='block';}
+var h=$('hint');h.style.opacity='1';h.style.display='block';
 if(hintTimer)clearTimeout(hintTimer);
-hintTimer=setTimeout(function(){if(h)h.style.opacity='0';},4000);
+hintTimer=setTimeout(function(){h.style.opacity='0';},4000);
 SFX.unlock();SFX.start();
 }
 function jump(){
@@ -1582,8 +1455,8 @@ for(var i=0;i<6;i++)state.particles.push({x:PLAYER_X+PLAYER_W/2,y:GROUND_Y,vx:ra
 }
 function setPaused(p){
 if(state.mode!=='playing'&&state.mode!=='paused')return;
-state.mode=p?'paused':'playing';var pb=$('pauseBtn');if(pb)pb.textContent=p?'▶':'⏸';
-if(p){SFX.pause();var h=$('hint');if(h)h.style.opacity='0';if(walletDirty)saveWallet();persistNow();setScreen('pause');}
+state.mode=p?'paused':'playing';$('pauseBtn').textContent=p?'▶':'⏸';
+if(p){SFX.pause();$('hint').style.opacity='0';if(walletDirty)saveWallet();persistNow();setScreen('pause');}
 else{SFX.resume();setScreen(null);}
 HAPTIC.impact('light');
 }
@@ -1787,7 +1660,6 @@ bumpQuest('phase',state.diff.phase+1,true);bumpQuest('combo',state.maxCombo,true
 var d=new Date();
 upsertBoard({id:state.run.id,s:state.score,c:state.coins,f:state.diff.phase+1,
 d:(d.getDate()<10?'0':'')+d.getDate()+'.'+((d.getMonth()+1)<10?'0':'')+(d.getMonth()+1)});
-if(walletDirty)saveWallet();
 persistNow();refreshStart();
 globalSubmit(save.high);
 if(rec){SFX.record();HAPTIC.notify('success');}else{SFX.gameOver();HAPTIC.notify('error');}
@@ -1805,13 +1677,12 @@ if(!goal&&rec)goal='🌍 Рекорд отправлен в общий топ';
 if(!goal&&state.maxCombo<35)goal='🔥 До множителя ×5 не хватило '+(35-state.maxCombo)+' монет подряд';
 if(!goal&&state.diff.phase<PHASES.length-1)goal='🌙 До фазы «'+PHASES[state.diff.phase+1].name+'» не хватило '+Math.ceil((PHASES[state.diff.phase+1].t-state.gameTime)/1000)+' с';
 $('runGoal').textContent=goal;
-var ok=vkAvailable()&&inVkEnv();$('rewardRow').style.display=ok?'':'none';
+var ok=vkAvailable();$('rewardRow').style.display=ok?'':'none';
 var rv=$('reviveBtn'),db=$('dblBtn');
 rv.disabled=!ok||state.run.reviveUsed;rv.textContent=state.run.reviveUsed?'✓ Второй шанс использован':'🎬 Второй шанс · +1 жизнь';
 db.disabled=!ok||state.run.doubleUsed||state.coins<=0;
 db.textContent=state.run.doubleUsed?'✓ Монеты удвоены':'🎬 Удвоить монеты (+'+fmt(state.coins)+')';
-var h=$('hint');if(h){h.style.opacity='0';h.style.display='none';}
-setScreen('over');
+$('hint').style.opacity='0';$('hint').style.display='none';setScreen('over');
 }
 function doRevive(){
 if(state.run.reviveUsed)return;
@@ -1879,20 +1750,6 @@ function getDiaGrad(){if(!diaGrad){diaGrad=CTX.createLinearGradient(0,-16,0,16);
 diaGrad.addColorStop(0,'#B8F6FF');diaGrad.addColorStop(.5,'#7FF3FF');diaGrad.addColorStop(1,'#2AC8E8');}return diaGrad;}
 /* ================= СПРАЙТЫ ГОРОДА ================= */
 var SPR={},spritesOk=false;
-/* === ЛОГОТИП НА БИЛБОРДЕ === */
-var LOGO_IMG=null;
-(function(){
-var cands=['logo.png','logo.jpg','logo.jpeg','logo.webp','Logo.png'];
-var ci=0;
-function tryNext(){
-if(ci>=cands.length)return;
-var im=new Image();
-im.onload=function(){LOGO_IMG=im;try{if(spritesOk&&typeof makeSprite==='function')SPR.bill=makeSprite(226,208,0,drawBillboardPaint);}catch(e){}};
-im.onerror=function(){ci++;tryNext();};
-im.src=cands[ci];
-}
-tryNext();
-})();
 function makeSprite(w,h,px,fn){
 var cv=document.createElement('canvas');
 cv.width=Math.max(2,Math.round(w*SPR_SCALE));cv.height=Math.max(2,Math.round(h*SPR_SCALE));
@@ -2143,15 +2000,40 @@ C.fillRect(bx+bw-40,gy-66,12,66);C.strokeRect(bx+bw-40,gy-66,12,66);
 C.fillStyle='#E8ECEF';C.fillRect(x-6,by-6,bw+12,bh+12);C.strokeRect(x-6,by-6,bw+12,bh+12);
 C.save();C.beginPath();C.rect(x,by,bw,bh);C.clip();
 C.fillStyle='#FBFDFE';C.fillRect(x,by,bw,bh);
-if(LOGO_IMG){
-var ratio=LOGO_IMG.width/LOGO_IMG.height;
-var dw=bw-20,dh=bh-20;
-if(dw/dh>ratio){dw=dh*ratio;}else{dh=dw/ratio;}
-C.drawImage(LOGO_IMG,x+(bw-dw)/2,by+(bh-dh)/2,dw,dh);
-}else{
-C.fillStyle='#5A9E4B';C.fillRect(x+14,by+bh/2-16,bw-28,32);
-}
-C.restore();
+var CX=x+bw/2,CY=by+bh/2-8;
+C.save();C.translate(CX,CY);
+var bg=C.createLinearGradient(0,-50,0,50);
+bg.addColorStop(0,'#9FD4EE');bg.addColorStop(.7,'#F6D8C8');bg.addColorStop(1,'#F2C8B0');
+C.fillStyle=bg;C.beginPath();C.ellipse(0,0,76,50,0,0,TAU);C.fill();C.restore();
+C.fillStyle='rgba(110,145,180,.85)';C.fillRect(CX-62,CY+4,26,42);
+C.fillStyle='rgba(190,140,110,.9)';C.fillRect(CX-72,CY+22,34,30);
+C.fillStyle='rgba(150,170,190,.7)';C.fillRect(CX+36,CY+18,30,34);
+C.strokeStyle='#5A9E4B';C.lineWidth=5;C.beginPath();C.ellipse(CX,CY,76,50,0,0,TAU);C.stroke();
+C.strokeStyle='#5A2E1E';C.lineWidth=5;C.lineCap='round';C.beginPath();
+C.moveTo(CX-22,CY-24);C.lineTo(CX-34,CY-44);C.moveTo(CX-30,CY-38);C.lineTo(CX-40,CY-40);
+C.moveTo(CX+2,CY-24);C.lineTo(CX+16,CY-44);C.moveTo(CX+12,CY-38);C.lineTo(CX+22,CY-40);
+C.stroke();C.lineCap='butt';
+C.fillStyle='#E8A462';C.strokeStyle='#3A2A1A';C.lineWidth=2;
+C.beginPath();C.ellipse(CX-28,CY-18,9,5,-.5,0,TAU);C.fill();C.stroke();
+C.beginPath();C.ellipse(CX+8,CY-18,9,5,.5,0,TAU);C.fill();C.stroke();
+C.beginPath();C.ellipse(CX-10,CY-2,24,22,0,0,TAU);C.fill();C.stroke();
+C.fillStyle='#FFF';
+C.beginPath();C.arc(CX-18,CY-13,6,0,TAU);C.fill();C.stroke();
+C.beginPath();C.arc(CX-4,CY-13,6,0,TAU);C.fill();C.stroke();
+C.fillStyle='#222';
+C.beginPath();C.arc(CX-17,CY-12,2.4,0,TAU);C.fill();
+C.beginPath();C.arc(CX-3,CY-12,2.4,0,TAU);C.fill();
+C.fillStyle='#6B3A22';
+C.beginPath();C.ellipse(CX-20,CY+4,7,5.5,0,0,TAU);C.fill();
+C.beginPath();C.ellipse(CX-2,CY+6,6,5,0,0,TAU);C.fill();
+C.strokeStyle='#3A2A1A';C.lineWidth=2;C.beginPath();C.arc(CX-10,CY+7,12,.25,Math.PI-.25);C.stroke();
+C.fillStyle='#5A9E4B';C.font='bold 12px Arial';C.textAlign='center';
+C.fillText('@achpod',CX+22,by+14);
+C.save();C.translate(CX,by+bh-20);C.rotate(-.05);
+C.fillStyle='#5A9E4B';C.fillRect(-bw/2+4,-15,bw-8,32);
+C.fillStyle='#FFF';C.font='bold 12px Arial';
+C.fillText('БЕГАЧ',0,-2);C.fillText('ПОДСЛУШАНО В АЧИНСКЕ',0,12);
+C.restore();C.textAlign='left';C.restore();
 }
 function drawSnowmanPaint(x,scarf){
 var gy=BASE_Y,cx=x+35;
@@ -2713,8 +2595,10 @@ function compactMode(){return viewScale<.85;}
 function hudLayout(){
 if(!compactMode())return{sc:[15,15,200,40],lv:[15,62,200,40],cn:[VW-160,15,145,40],
 cb:[VW-176,62,161,50],sp:[15,158,200,14],pw:[15,180],pp:44,pg:6,f:22,fs:10,hx:115,hy:10,hs:30};
-return{sc:[10,10,235,46],lv:[10,62,235,46],cn:[VW-172,10,162,46],
-cb:[VW-186,62,176,54],sp:[VW-186,122,176,16],pw:[VW-186,144],pp:38,pg:4,f:26,fs:11,hx:118,hy:12,hs:34};
+// Исправлено: увеличен отступ слева (lv[0]) и ширина панели (lv[2]), 
+// чтобы текст "ЖИЗНИ:" не перекрывался с сердечками на мобильных экранах
+return{sc:[10,10,235,46],lv:[10,62,260,46],cn:[VW-172,10,162,46],
+cb:[VW-186,62,176,54],sp:[VW-186,122,176,16],pw:[VW-186,144],pp:38,pg:4,f:26,fs:11,hx:125,hy:12,hs:38};
 }
 var uiScoreCache=-1,uiScoreStr='0',uiCoinCache=-1,uiCoinStr='0';
 function panel(x,y,w,h){C.fillStyle='rgba(40,50,60,.85)';roundRect(x,y,w,h,10);C.fill();
@@ -2876,7 +2760,6 @@ if(state.mode==='dying')updateDying(dt);
 if(state.mode!=='playing')flushWalletIfDue();
 }
 function gameLoop(ts){
-try{
 if(!lastTime)lastTime=ts;
 var dt=ts-lastTime;lastTime=ts;
 if(!isFinite(dt)||dt<0)dt=0;if(dt>250)dt=250;
@@ -2885,7 +2768,6 @@ while(acc>=FIXED&&steps<6){tick(FIXED);acc-=FIXED;steps++;}
 if(steps===6)acc=0;
 renderFrame();
 if(ui.screen==='shop'&&ui.shopTab==='skins'){previewAcc+=dt;if(previewAcc>=33){var d2=previewAcc;previewAcc=0;renderPreview(d2);}}
-}catch(e){if(!frameErrShown){frameErrShown=true;showFatal('Сбой игрового цикла',e&&e.message?e.message:String(e));}}
 requestAnimationFrame(gameLoop);
 }
 /* ================= СОБЫТИЯ ================= */
@@ -2912,13 +2794,13 @@ bind('tabSkins',function(){setShopTab('skins');renderPreview(0);});bind('tabGood
 bind('questsBtn',function(){renderQuests();openSub('quests');});bind('questsBackBtn',function(){refreshStart();closeSub();});
 bind('dailyBtn',claimDaily);bind('boostBtn',doBoost);bind('reviveBtn',doRevive);bind('dblBtn',doDoubleCoins);
 bind('shareBtn',shareResult);bind('resumeBtn',function(){setPaused(false);});
-if($('pauseBtn'))$('pauseBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();togglePause();});
-if($('soundBtn'))$('soundBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+$('pauseBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();togglePause();});
+$('soundBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
 SFX.unlock();SFX.setMuted(!SFX.isMuted());refreshSoundBtn();if(!SFX.isMuted())SFX.ui();HAPTIC.impact('light');});
-if($('fsBtn'))$('fsBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();SFX.ui();toggleFullscreen();tryOrientationLock();});
-if($('rotateOkBtn'))$('rotateOkBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();SFX.ui();dismissRotate();toggleFullscreen();tryOrientationLock();});
-if($('rotateSkipBtn'))$('rotateSkipBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();SFX.ui();dismissRotate();});
-function refreshSoundBtn(){var b=$('soundBtn');if(!b)return;var m=SFX.isMuted();b.textContent=m?'🔇':'🔊';b.title=m?'Включить звук':'Выключить звук';}
+$('fsBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();SFX.ui();toggleFullscreen();tryOrientationLock();});
+$('rotateOkBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();SFX.ui();dismissRotate();toggleFullscreen();tryOrientationLock();});
+$('rotateSkipBtn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();SFX.ui();dismissRotate();});
+function refreshSoundBtn(){var b=$('soundBtn'),m=SFX.isMuted();b.textContent=m?'🔇':'🔊';b.title=m?'Включить звук':'Выключить звук';}
 window.addEventListener('keydown',function(e){
 if(e.code==='Escape'){e.preventDefault();
 if(ui.screen==='help'||ui.screen==='privacy'||ui.screen==='board'||ui.screen==='shop'||ui.screen==='quests'){SFX.ui();closeSub();}
@@ -2943,17 +2825,12 @@ refreshStart();refreshSoundBtn();renderGoods();renderQuests();
 state.diff=computeDifficulty(0);
 try{buildHills();}catch(e){HILLS=null;if(window.console)console.warn('Hills off:',e);}
 try{buildSprites();spritesOk=true;}catch(e){spritesOk=false;if(window.console)console.warn('Sprites off:',e);}
-if(LOGO_IMG){try{SPR.bill=makeSprite(226,208,0,drawBillboardPaint);}catch(e){}}
-if(!fsSupported()){var fb=$('fsBtn');if(fb)fb.style.display='none';}
+if(!fsSupported())$('fsBtn').style.display='none';
 fitWrapper();resizeCanvas();maybeShowRotate();setScreen('start');
-vkInit();
-if(!vkAvailable()&&inVkEnv())loadBridgeFrom(BRIDGE_SOURCES,0);
-Ads.preload('reward');Ads.preload('interstitial');checkAchievements();
+vkInit();Ads.preload('reward');Ads.preload('interstitial');checkAchievements();
 requestAnimationFrame(gameLoop);
 }
-function boot(){try{init();}catch(e){if(window.console)console.error(e);showFatal('Ошибка запуска',e&&e.message?e.message:String(e));}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
-else boot();
+try{init();}catch(e){if(window.console)console.error(e);showToast('Ошибка запуска: '+(e&&e.message?e.message:e),'err');}
 })();
 </script>
 </body>
