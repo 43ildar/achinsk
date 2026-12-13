@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>БЕГАЧ — Подслушано в Ачинске</title>
 
-<!-- VK Bridge: локальный файл + CDN-копия. Если index.umd.js не загружен на хостинг VK,
-     подхватится CDN-версия. Третий запасной источник догружается из JS. -->
+<!-- VK Bridge: локальный файл + CDN-копия + запасной источник -->
 <script src="index.umd.js"></script>
 <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
 
@@ -139,7 +138,7 @@ background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.13);transiti
 max-height:46vh;overflow-y:auto;padding:4px;flex:0 1 auto;touch-action:pan-y}
 .tile{background:rgba(255,255,255,.08);border:2px solid var(--line);border-radius:14px;padding:11px 9px;display:flex;flex-direction:column;gap:6px;align-items:center}
 .tile .ico{font-size:31px;line-height:1}.tile .name{font-weight:700;font-size:13px;color:#fff}
-.tile .desc{font-size:10.5px;color:var(--dim);line-height:1.35}.tile .btn{width:100%}
+.tile .desc{font-size:10.5px;color:var(--dim);line-height:1.35;text-align:center}.tile .btn{width:100%}
 .quest-row{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.09)}
 .quest-row:last-child{border-bottom:none}
 .q-ico{font-size:19px;width:25px;text-align:center;flex:0 0 auto}
@@ -191,6 +190,26 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 .lb-row{padding:5px 8px;font-size:12.5px}.bd-me{padding:7px 12px}.bd-me .val{font-size:18px}
 .bd-empty{padding:18px 10px}.bd-empty .ico{font-size:26px;margin-bottom:5px}
 }
+/* ===== Компактная раскладка для узких экранов (портрет смартфона) ===== */
+@media(max-width:440px){
+.overlay{padding:11px 12px;gap:6px}
+.purse{gap:6px;font-size:12px}.purse span{padding:4px 10px}
+.wardrobe{gap:8px}
+.hero-preview{flex:0 0 104px;padding:6px;gap:3px}
+.hp-name{font-size:11px}.hp-desc{display:none}
+.tags{gap:3px}
+.skin-list{max-height:42vh;gap:5px}
+.skin-row{gap:6px;padding:5px 7px}
+.skin-row canvas{width:28px;height:42px}
+.sr-name{font-size:11.5px}.sr-price{font-size:11px}
+.btn.xs{padding:4px 8px;font-size:10px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px;max-height:48vh}
+.tile{padding:9px 7px;gap:5px}.tile .ico{font-size:26px}.tile .name{font-size:12px}.tile .desc{font-size:10px}
+.help-box{max-height:56vh;padding:10px 13px}
+.collection,.card.tight{max-width:100%}
+.bd-me{padding:8px 12px}.bd-me .val{font-size:18px}
+.btn-row{gap:7px}
+}
 </style>
 </head>
 <body>
@@ -211,7 +230,7 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <button class="btn shop" id="shopBtn">🛍 Гардероб</button><button class="btn quest" id="questsBtn">🎯 Задания</button>
 <button class="btn board" id="boardBtn">🌍 Общий топ</button><button class="btn help" id="helpBtn">❓ Как играть</button>
 </div>
-<div class="foot-note"><span>0+</span><button class="link" id="privacyBtn">Политика и данные</button><span>@achpod</span><button class="link" id="diagBtn">Диагностика</button></div>
+<div class="foot-note"><span>0+</span><button class="link" id="privacyBtn">Политика и данные</button><span>@achpod</span></div>
 </div>
 <div class="overlay hidden" id="helpScreen">
 <h1>❓ Как играть</h1>
@@ -224,7 +243,7 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <li><b>P / Esc</b> или ⏸ — пауза; 🔊 — звук; ⛶ — во весь экран;</li>
 <li>📱 На телефоне игра попросит повернуть экран горизонтально.</li></ul>
 <h3>🌍 Общий топ</h3>
-<p>Рейтинг единый для всех игроков VK Mini Apps.</p>
+<p>Рейтинг единый для всех игроков VK</p>
 <h3>👗 Гардероб</h3>
 <p>Скины бывают <b>пяти редкостей</b> — чем выше редкость, тем красивее образ и его эффекты. Среди мифических — <b>Супер Ачинец</b> в маске, скрывающей лицо, и <b>Кибер Ачинец</b> — робот со стальными пластинами и светящимся ядром. Одежда и эффекты — только косметика: прыжок, скорость и хитбокс у всех одинаковые.</p>
 <h3>📈 Фазы сложности</h3>
@@ -243,6 +262,10 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <ul><li>Монеты подряд: 5 → ×2, 12 → ×3, 22 → ×4, 35 → ×5;</li>
 <li>10 секунд без монет — комбо сгорает, удар без щита сбивает сразу;</li>
 <li>Перелетел препятствие близко — <b>+50 × множитель</b>.</li></ul>
+<h3>🎁 Награды за рекламу</h3>
+<ul><li>Во вкладке «Бонусы» гардероба можно <b>бесплатно</b> получить монеты и бустер — просто посмотри короткий ролик;</li>
+<li>«Второй шанс» и «Удвоить монеты» после забега тоже работают за рекламу;</li>
+<li>Платных покупок за голоса в игре нет.</li></ul>
 <h3>⚠️ Препятствия</h3>
 <ul><li>🐕 собаки, 🚧 конусы, 🛴 самокаты, 🗑 баки — перепрыгивай;</li>
 <li>🕳 ямы опасны только на земле;</li><li>🐦 вороны с 1:40 — справа мигает жёлтый индикатор.</li></ul>
@@ -257,7 +280,7 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <h1>🛍 Гардероб</h1>
 <div class="purse"><span class="c" id="shopWallet">💰 0</span></div>
 <div class="collection"><div class="col-top"><span>Прогресс коллекции</span><b id="colPct">10%</b></div><div class="bar"><i id="colBar" style="width:10%"></i></div></div>
-<div class="tabs"><button class="tab on" id="tabSkins">Скины</button><button class="tab" id="tabGoods">Бонусы</button></div>
+<div class="tabs"><button class="tab on" id="tabSkins">Скины</button><button class="tab" id="tabGoods">🎁 Бонусы</button></div>
 <div class="wardrobe" id="wardrobeWrap">
 <div class="hero-preview"><canvas id="skinPreview" width="400" height="520"></canvas>
 <div class="hp-name" id="hpName">Классика</div><div class="rar common" id="hpRar">Обычный</div>
@@ -265,6 +288,7 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <div class="skin-list" id="skinList"></div>
 </div>
 <div class="grid" id="goodsGrid" style="display:none"></div>
+<p class="bd-note" id="goodsNote" style="display:none;max-width:680px;text-align:center">Все награды выдаются бесплатно — просто посмотри короткий ролик 🎬</p>
 <button class="btn" id="shopBackBtn">Назад</button>
 </div>
 <div class="overlay hidden" id="boardScreen">
@@ -290,7 +314,7 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <h3>Что хранится</h3><p>Рекорд, монеты, скины, ежедневная награда, задания, одноразовые достижения и настройка звука. Данные привязаны к идентификатору ВКонтакте, сохраняются в VK Storage и локально как резервная копия.</p>
 <h3>Общий рейтинг</h3><p>В общий топ попадают все игроки приложения. В таблице видны имя игрока и его рекорд — других данных мы не публикуем.</p>
 <h3>Что не собирается</h3><p>Игра не запрашивает доступ к друзьям, сообщениям, фотографиям, геолокации и контактам. Публикация результата в ленту — только по кнопке «Поделиться».</p>
-<h3>Реклама и покупки</h3><p>Реклама показывается сервисом ВКонтакте: rewarded — по добровольному нажатию, межстраничная — между забегами, баннер — в меню. Покупки проводятся через платежи ВКонтакте.</p>
+<h3>Реклама</h3><p>Реклама показывается сервисом ВКонтакте: rewarded — по добровольному нажатию (награда в игре), межстраничная — между забегами, баннер — в меню. Платных покупок за голоса в игре нет — все бонусы выдаются бесплатно за просмотр ролика.</p>
 <h3>Возраст и поддержка</h3><p>0+. Вопросы — сообщество «Подслушано в Ачинске» (@achpod).</p>
 </div><button class="btn" id="privacyBackBtn">Назад</button>
 </div>
@@ -305,7 +329,7 @@ border-radius:7px;padding:4px 10px;font:700 11px 'Segoe UI',Arial,sans-serif;cur
 <script>
 (function(){
 'use strict';
-/* ================= ДИАГНОСТИКА ЗАПУСКА ================= */
+/* ================= ДИАГНОСТИКА ЗАПУСКА (только авто-ошибки, кнопки нет) ================= */
 var bootErrors=[];
 function showFatal(title,detail){
 try{
@@ -346,8 +370,6 @@ var COIN_SCORE=25,DIAMOND_SCORE=250,WALLET_FLUSH_MS=1200,CROW_START_TIME=100000,
 var CROW_BASE_INTERVAL=24000,CROW_MIN_INTERVAL=10500,CROW_MAX_HOLD=8000;
 var CLOUD_DEBOUNCE=4000,CLOUD_RETRY=45000,START_WAIT=2200;
 var BRIDGE_SOURCES=['index.umd.js','https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js','https://cdn.jsdelivr.net/npm/@vkontakte/vk-bridge/dist/browser.min.js'];
-/* Укажите HTTPS-адрес своего бэкенда, чтобы включить общий топ:
-   var GAME_API='https://example.com/begach'; */
 var GAME_API='';
 var PHASES=[
 {t:0,name:'РАССВЕТ',color:'#FFB3C8',hint:'разминка',speed:6,spawn:1520,comboPat:0,tr:255,tg:140,tb:175,ta:.14,night:.12},
@@ -396,10 +418,11 @@ jacket:'#2456D8',jacketDark:'#122E7A',pants:'#173A8A',shoes:'#C0392B',hat:'#1B3F
 {id:'cyber',name:'Кибер Ачинец',rarity:'mythic',price:12000,reqRuns:40,hatStyle:'robot',mech:{robot:1,core:1,trail:1},
 desc:'Робот: стальные пластины, визор, антенна и светящееся ядро.',
 jacket:'#7C8AA0',jacketDark:'#39445A',pants:'#5A6878',shoes:'#2A3444',hat:'#93A2B6',hatTrim:'#7FF3FF',accent:'#7FF3FF',cape:'#7FF3FF'}];
-var GOODS=[{id:'coins_1000',icon:'🪙',name:'1 000 монет',desc:'Пополнение кошелька',coins:1000},
-{id:'coins_3000',icon:'💰',name:'3 000 монет',desc:'Большой набор монет',coins:3000},
-{id:'no_ads',icon:'🚫',name:'Без рекламы',desc:'Убирает баннер и показы между забегами',noAds:true},
-{id:'super_skin',icon:'🦸',name:'Супер Ачинец',desc:'Мифический скин сразу',skin:'super'}];
+/* БОНУСЫ выдаются БЕСПЛАТНО за просмотр рекламы (покупок за голоса больше нет) */
+var GOODS=[
+{id:'ad_coins_small',icon:'🪙',name:'500 монет',desc:'Посмотри ролик — получи монеты',coins:500},
+{id:'ad_coins_big',icon:'💰',name:'1 500 монет',desc:'Посмотри ролик — получи монеты',coins:1500},
+{id:'ad_boost',icon:'⚡',name:'Бустер забега',desc:'Щит и магнит на старте следующего забега',boost:true}];
 var DAILY_REWARDS=[30,40,50,70,90,120,180];
 var QUEST_POOL=[{id:'coins',ico:'🪙',text:'Собрать {n} монет за день',targets:[150,300,500],reward:45},
 {id:'runs',ico:'🏁',text:'Закончить {n} забега',targets:[3,4,6],reward:40},
@@ -478,7 +501,6 @@ sanitize();
 function writeLocal(){save.stats.skins=save.owned.length;lsSet(SAVE_KEY,JSON.stringify(save));}
 var cloudTimer=null,cloudPending=false,cloudBusy=false,cloudFails=0;
 function markCloud(){cloudPending=true;if(cloudTimer)return;cloudTimer=setTimeout(function(){cloudTimer=null;flushCloud();},CLOUD_DEBOUNCE);}
-/* ФИКС: если облако занято — не теряем флаг cloudPending, а повторяем позже */
 function flushCloud(){
 if(cloudTimer){clearTimeout(cloudTimer);cloudTimer=null;}
 if(!cloudPending||!vkAvailable())return;
@@ -493,9 +515,7 @@ else{cloudPending=true;cloudFails++;cloudTimer=setTimeout(function(){cloudTimer=
 });
 }
 function persist(){writeLocal();markCloud();}
-/* ГЛАВНЫЙ ФИКС СОХРАНЕНИЯ РЕЙТИНГА:
-   раньше persistNow() не взводил cloudPending, и flushCloud() выходил сразу —
-   рекорд не долетал до VK Storage. Теперь флаг ставится принудительно. */
+/* ФИКС сохранения рейтинга: принудительно взводим cloudPending */
 function persistNow(){writeLocal();cloudPending=true;flushCloud();}
 function loadBoard(){try{var a=JSON.parse(lsGet(LS_BOARD)||'null');return Array.isArray(a)?a:[];}catch(e){return[];}}
 function upsertBoard(en){
@@ -529,7 +549,6 @@ return Promise.resolve(r||null);
 }
 function vkSubscribe(fn){try{if(window.vkBridge&&window.vkBridge.subscribe)window.vkBridge.subscribe(fn);}catch(e){}}
 function vkTrack(n,p){if(vkAvailable())vkSend('VKWebAppTrackEvent',{event_name:n,custom_user_id:VKC.userId?String(VKC.userId):undefined,event_params:p||{}});}
-function purchasesAllowed(){return vkAvailable()&&VKC.platform!=='ios';}
 function refreshHello(){var e=$('vkHello');if(!e)return;if(VKC.name){e.textContent='Привет, '+VKC.name+'!';e.style.display='block';}else e.style.display='none';}
 function mergeCloud(g){
 var cw=parseInt(g.wallet,10),ch=parseInt(g.high,10);
@@ -702,7 +721,7 @@ record:function(){seq([523,659,784,1047,1319],'square',.14,.09);}
 ['pointerdown','keydown','touchstart'].forEach(function(ev){
 try{window.addEventListener(ev,function(){SFX.unlock();},{once:true,capture:true,passive:true});}catch(e){}
 });
-/* ================= РЕКЛАМА / ПОКУПКИ ================= */
+/* ================= РЕКЛАМА (единственный способ монетизации) ================= */
 var Ads={busy:false,bannerOn:false,sessionInter:0,lastInter:0,lastReward:0,runsSince:0,
 preload:function(f){if(vkAvailable())vkSend('VKWebAppCheckNativeAds',{ad_format:f});},
 rewarded:function(place){
@@ -734,26 +753,15 @@ else vkSend('VKWebAppHideBannerAd');
 }catch(e){}
 }
 };
-var Pay={busy:false,buy:function(item){
-if(this.busy)return;
-if(!vkAvailable()){showToast('Покупки доступны внутри ВКонтакте','info');return;}
-if(!purchasesAllowed()){showToast('На iOS покупки в VK недоступны','info');return;}
-var s=this;s.busy=true;Ads.syncBanner(true);
-vkSend('VKWebAppShowOrderBox',{type:'item',item:item.id}).then(function(r){
-s.busy=false;Ads.syncBanner();
-if(r&&r.success){
-var oid=String(r.order_id||('local-'+Date.now()));
-if(save.orders.indexOf(oid)>=0){showToast('Этот заказ уже начислен','info');return;}
-save.orders.push(oid);if(save.orders.length>40)save.orders=save.orders.slice(-40);
-grantGood(item);vkTrack('purchase',{item:item.id});SFX.reward();HAPTIC.notify('success');
-}
-},function(){s.busy=false;Ads.syncBanner();});
-}};
-function grantGood(it){
-if(it.coins){save.wallet+=it.coins;showToast('+'+fmt(it.coins)+' монет зачислено');}
-if(it.noAds){save.noAds=true;showToast('Реклама между забегами отключена');}
-if(it.skin){if(save.owned.indexOf(it.skin)<0)save.owned.push(it.skin);save.skin=it.skin;applySkin();showToast('Скин открыт и выбран');}
+/* ================= НАГРАДЫ ЗА РЕКЛАМУ (вместо покупок за голоса) ================= */
+function claimAdReward(g){
+Ads.rewarded('goods_'+g.id).then(function(ok){
+if(!ok)return;
+if(g.coins){save.wallet+=g.coins;save.stats.coins+=g.coins;showToast('+'+fmt(g.coins)+' монет зачислено');}
+if(g.boost){state.pendingBoost=true;showToast('Щит и магнит активируются на старте');}
+SFX.reward();HAPTIC.notify('success');
 persistNow();refreshStart();renderShop();renderGoods();checkAchievements();
+});
 }
 /* ================= СОСТОЯНИЕ ================= */
 var state={mode:'start',score:0,bonusScore:0,coins:0,lives:3,speed:BASE_SPEED,distance:0,
@@ -778,6 +786,7 @@ for(var k in SCREEN_IDS){var e=$(SCREEN_IDS[k]);if(!e)continue;
 if(k===n)e.classList.remove('hidden');else e.classList.add('hidden');}
 var pb=$('pauseBtn');if(pb)pb.classList.toggle('visible',state.mode==='playing'||state.mode==='paused');
 Ads.syncBanner();
+fitWrapper();resizeCanvas();   /* пересчёт размера под текущий экран (портрет-меню получают больше места) */
 }
 function openSub(n){ui.back=(ui.screen==='over')?'over':'start';setScreen(n);}
 function closeSub(){setScreen(ui.back==='over'?'over':'start');}
@@ -1227,26 +1236,28 @@ ui.previewSkin=row.getAttribute('data-preview');SFX.ui();renderShop();renderPrev
 });
 if($('hpAction'))$('hpAction').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
 var a=this.getAttribute('data-do');if(a)handleSkinAction(this.getAttribute('data-skin'),a);});
+/* Бонусы за рекламу (без покупок за голоса) */
 function renderGoods(){
-var grid=$('goodsGrid');grid.innerHTML='';var allowed=purchasesAllowed();
+var grid=$('goodsGrid');if(!grid)return;grid.innerHTML='';
+var vk=vkAvailable()&&inVkEnv();
 GOODS.forEach(function(g){
-if(g.noAds&&save.noAds)return;if(g.skin&&save.owned.indexOf(g.skin)>=0)return;
 var card=document.createElement('div');card.className='tile';
 card.innerHTML='<div class="ico">'+g.icon+'</div><div class="name">'+esc(g.name)+'</div><div class="desc">'+esc(g.desc)+'</div>';
-var btn=document.createElement('button');btn.className='btn sm gold';btn.textContent='Купить в VK';
-btn.setAttribute('data-good',g.id);if(!allowed)btn.disabled=true;
+var btn=document.createElement('button');btn.className='btn sm gold';
+btn.textContent=vk?'🎬 Получить':'Только в ВК';
+btn.setAttribute('data-good',g.id);if(!vk)btn.disabled=true;
 card.appendChild(btn);grid.appendChild(card);
 });
-if(!grid.children.length)grid.innerHTML='<div class="bd-note" style="grid-column:1/-1;text-align:center">Все бонусы уже активны 👑</div>';
 }
 if($('goodsGrid'))$('goodsGrid').addEventListener('click',function(e){
 var b=e.target.closest?e.target.closest('button[data-good]'):null;if(!b)return;
 e.preventDefault();e.stopPropagation();var id=b.getAttribute('data-good');
-for(var i=0;i<GOODS.length;i++)if(GOODS[i].id===id){Pay.buy(GOODS[i]);return;}
+for(var i=0;i<GOODS.length;i++)if(GOODS[i].id===id){claimAdReward(GOODS[i]);return;}
 });
 function setShopTab(t){ui.shopTab=t;
 $('tabSkins').classList.toggle('on',t==='skins');$('tabGoods').classList.toggle('on',t==='goods');
-$('wardrobeWrap').style.display=t==='skins'?'':'none';$('goodsGrid').style.display=t==='goods'?'':'none';}
+$('wardrobeWrap').style.display=t==='skins'?'':'none';$('goodsGrid').style.display=t==='goods'?'':'none';
+var gn=$('goodsNote');if(gn)gn.style.display=t==='goods'?'':'none';}
 /* ================= ТОП ================= */
 function setBoardTab(t){
 ui.boardTab=t;
@@ -1322,8 +1333,18 @@ try{
 var vv=window.visualViewport,h=(vv&&isFinite(vv.height)&&vv.height>50)?vv.height:window.innerHeight,w=window.innerWidth;
 if(!isFinite(w)||w<50)w=document.documentElement.clientWidth;
 if(!isFinite(h)||h<50)h=document.documentElement.clientHeight;
+/* В портрете на телефоне даём меню больше места, чтобы скины/бонусы/задания были видны */
+var gameplay=(state.mode==='playing'||state.mode==='dying');
+var portraitPhone=isCoarse()&&h>w;
+if(portraitPhone&&!gameplay){
+var mw=Math.min(w,560);
+var mh=Math.min(h-10,Math.round(mw*2));
+if(mh<mw)mh=mw;
+WRAP.style.width=mw+'px';WRAP.style.height=mh+'px';
+}else{
 var t=Math.min(w,h*16/9,960);
 if(isFinite(t)&&t>2){WRAP.style.width=t+'px';WRAP.style.height=(t*9/16)+'px';}
+}
 }catch(e){}
 }
 function resizeCanvas(){
@@ -1766,7 +1787,6 @@ bumpQuest('phase',state.diff.phase+1,true);bumpQuest('combo',state.maxCombo,true
 var d=new Date();
 upsertBoard({id:state.run.id,s:state.score,c:state.coins,f:state.diff.phase+1,
 d:(d.getDate()<10?'0':'')+d.getDate()+'.'+((d.getMonth()+1)<10?'0':'')+(d.getMonth()+1)});
-/* РЕКОРД СОХРАНЯЕТСЯ: локально + принудительная запись в VK Storage */
 if(walletDirty)saveWallet();
 persistNow();refreshStart();
 globalSubmit(save.high);
@@ -1862,20 +1882,14 @@ var SPR={},spritesOk=false;
 /* === ЛОГОТИП НА БИЛБОРДЕ === */
 var LOGO_IMG=null;
 (function(){
-var candidates=['logo.png','logo.jpg','logo.jpeg','logo.webp','Logo.png'];
-var idx=0;
+var cands=['logo.png','logo.jpg','logo.jpeg','logo.webp','Logo.png'];
+var ci=0;
 function tryNext(){
-if(idx>=candidates.length)return;
-var img=new Image();
-img.onload=function(){
-LOGO_IMG=img;
-/* Перерисовываем билборд после загрузки логотипа */
-if(spritesOk&&typeof makeSprite==='function'&&typeof drawBillboardPaint==='function'){
-SPR.bill=makeSprite(226,208,0,drawBillboardPaint);
-}
-};
-img.onerror=function(){idx++;tryNext();};
-img.src=candidates[idx];
+if(ci>=cands.length)return;
+var im=new Image();
+im.onload=function(){LOGO_IMG=im;try{if(spritesOk&&typeof makeSprite==='function')SPR.bill=makeSprite(226,208,0,drawBillboardPaint);}catch(e){}};
+im.onerror=function(){ci++;tryNext();};
+im.src=cands[ci];
 }
 tryNext();
 })();
@@ -2887,21 +2901,6 @@ bind('boardVkBtn',openGlobalBoard);
 bind('boardRefreshBtn',function(){Global.at=0;globalLoad(true);});
 bind('tabGlobal',function(){setBoardTab('global');});
 bind('tabMine',function(){setBoardTab('mine');});
-bind('diagBtn',function(){showDiag();});
-function showDiag(){
-showFatal('Диагностика',[
-'VK Bridge: '+(vkAvailable()?'подключён (v'+vkBridgeVersion()+')':'НЕ подключён'),
-'Среда VK: '+(inVkEnv()?'да':'нет (обычный браузер)'),
-'localStorage: '+(LS_OK?'доступен':'заблокирован'),
-'Профиль синхронизирован: '+(VKC.merged?'да':'нет'),
-'ID пользователя: '+(VKC.userId||'—'),
-'Платформа: '+(VKC.platform||'—'),
-'Рекорд: '+fmt(save.high)+' · Монеты: '+fmt(save.wallet),
-'Бэкенд топа (GAME_API): '+(GAME_API||'не задан'),
-'Canvas: '+CANVAS.width+'×'+CANVAS.height,
-'Ошибок за сессию: '+bootErrors.length
-].join('\n'));
-}
 function openShop(){
 if(walletDirty)saveWallet();
 ui.previewSkin=save.skin;previewFrame=0;
@@ -2944,6 +2943,7 @@ refreshStart();refreshSoundBtn();renderGoods();renderQuests();
 state.diff=computeDifficulty(0);
 try{buildHills();}catch(e){HILLS=null;if(window.console)console.warn('Hills off:',e);}
 try{buildSprites();spritesOk=true;}catch(e){spritesOk=false;if(window.console)console.warn('Sprites off:',e);}
+if(LOGO_IMG){try{SPR.bill=makeSprite(226,208,0,drawBillboardPaint);}catch(e){}}
 if(!fsSupported()){var fb=$('fsBtn');if(fb)fb.style.display='none';}
 fitWrapper();resizeCanvas();maybeShowRotate();setScreen('start');
 vkInit();
